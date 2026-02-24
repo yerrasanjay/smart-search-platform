@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MUSIC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        text-align: center;
+    }
+
+    h1 {
+        padding: 25px;
+        font-size: 38px;
+        letter-spacing: 3px;
+    }
+
+    /* SEARCH BAR */
+    .search-container {
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+    }
+
+    #searchBox {
+        padding: 12px 20px;
+        width: 280px;
+        border-radius: 30px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border-radius: 30px;
+        border: none;
+        background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-left: 5px;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    /* Custom dropdown */
+    .dropdown {
+        position: absolute;
+        top: 50px;
+        width: 100%;
+        max-height: 200px;
+        overflow-y: auto;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+        display: none;
+        z-index: 10;
+    }
+
+    .dropdown div {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .dropdown div:hover {
+        background: rgba(255,255,255,0.2);
+    }
+
+    .dropdown img {
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+        object-fit: contain;
+    }
+
+    /* MUSIC CARDS */
+    .music-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        padding-bottom: 40px;
+    }
+
+    .card {
+        width: 170px;
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        transition: 0.4s;
+        cursor: pointer;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        margin-bottom: 15px;
+    }
+
+    .card-text {
+        font-size: 18px;
+        font-weight: bold;
+        color: #00e5ff;
+    }
+
+    @media(max-width:600px){
+        .card {
+            width: 140px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>ALL MUSIC PLATFORMS</h1>
+
+<div class="search-container">
+    <input type="text" id="searchBox" placeholder="Search Music Platform..." autocomplete="off" />
+    <button onclick="searchPlatform()">Search</button>
+    <div class="dropdown" id="dropdown"></div>
+</div>
+
+<div class="music-container">
+
+    <div class="card" onclick="openPlatform('spotify')">
+        <img src="music/spotify.jpeg">
+        <div class="card-text">Spotify</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('jiosaavn')">
+        <img src="music/jiosaavan.jpeg">
+        <div class="card-text">JioSaavn</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('apple')">
+        <img src="music/applemusic.jpeg">
+        <div class="card-text">Apple Music</div>
+    </div>
+
+</div>
+
+<script>
+    const platforms = [
+        {name: "Spotify", url: "https://open.spotify.com/", img: "music/spotify.jpeg"},
+        {name: "JioSaavn", url: "https://www.jiosaavn.com/", img: "music/jiosaavan.jpeg"},
+        {name: "Apple Music", url: "https://music.apple.com/in", img: "music/applemusic.jpeg"}
+    ];
+
+    const searchBox = document.getElementById("searchBox");
+    const dropdown = document.getElementById("dropdown");
+
+    // Show dropdown suggestions
+    searchBox.addEventListener("input", function() {
+        const value = searchBox.value.toLowerCase();
+        dropdown.innerHTML = "";
+        if (value) {
+            const filtered = platforms.filter(p => p.name.toLowerCase().includes(value));
+            filtered.forEach(p => {
+                const div = document.createElement("div");
+                div.innerHTML = `<img src="${p.img}">${p.name}`;
+                div.onclick = () => {
+                    searchBox.value = p.name;
+                    dropdown.style.display = "none";
+                    window.open(p.url, "_blank");
+                };
+                dropdown.appendChild(div);
+            });
+            dropdown.style.display = filtered.length ? "block" : "none";
+        } else {
+            dropdown.style.display = "none";
+        }
+    });
+
+    // Hide dropdown when clicking outside
+    document.addEventListener("click", function(e) {
+        if (!searchBox.contains(e.target) && !dropdown.contains(e.target)) {
+            dropdown.style.display = "none";
+        }
+    });
+
+    // Search button and Enter key
+    function searchPlatform() {
+        const value = searchBox.value.toLowerCase();
+        const platform = platforms.find(p => p.name.toLowerCase() === value);
+        if (platform) {
+            window.open(platform.url, "_blank");
+        } else {
+            alert("Platform not found!");
+        }
+    }
+
+    searchBox.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") searchPlatform();
+    });
+
+    function openPlatform(name){
+        const platform = platforms.find(p => p.name.toLowerCase().includes(name));
+        if (platform) window.open(platform.url, "_blank");
+    }
+</script>
+
+</body>
+</html>

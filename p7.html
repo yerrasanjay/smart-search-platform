@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelling Apps</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    padding: 25px;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+/* SEARCH BAR */
+.search-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    padding: 12px 20px;
+    width: 280px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+/* Suggestions */
+#suggestions {
+    position: absolute;
+    width: 280px;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    top: 50px;
+    left: 0;
+    z-index: 1000;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    padding: 0;
+    margin: 0;
+}
+
+#suggestions li {
+    list-style: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#suggestions li img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+#suggestions li:hover,
+#suggestions li.selected {
+    background: #eee;
+    color: #ff416c;
+    font-weight: bold;
+}
+
+/* APP GRID */
+.app-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.app-item {
+    width: 170px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+    cursor: pointer;
+    text-align: center;
+}
+
+.app-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.app-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.app-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+@media(max-width:600px){
+    .app-item {
+        width: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>ALL TRAVELLING APPS</h1>
+
+<div class="search-container">
+    <input type="text" id="searchBox" placeholder="Search travelling app..." autocomplete="off">
+    <ul id="suggestions"></ul>
+</div>
+
+<div class="app-grid" id="appContainer">
+
+    <div class="app-item" data-app="Rapido" data-logo="travelling/rapido.jpg">
+        <a href="https://rapido.bike/Home" target="_blank">
+            <img src="travelling/rapido.jpg" alt="Rapido">
+        </a>
+        <div class="app-name">Rapido</div>
+    </div>
+
+    <div class="app-item" data-app="Ola" data-logo="travelling/ola.jpg">
+        <a href="https://book.olacabs.com/" target="_blank">
+            <img src="travelling/ola.jpg" alt="Ola">
+        </a>
+        <div class="app-name">Ola</div>
+    </div>
+
+    <div class="app-item" data-app="Uber" data-logo="travelling/uber.jpg">
+        <a href="https://www.uber.com/global/en/sign-in/" target="_blank">
+            <img src="travelling/uber.jpg" alt="Uber">
+        </a>
+        <div class="app-name">Uber</div>
+    </div>
+
+    <div class="app-item" data-app="Porter" data-logo="travelling/porter.jpg">
+        <a href="https://porter.in/" target="_blank">
+            <img src="travelling/porter.jpg" alt="Porter">
+        </a>
+        <div class="app-name">Porter</div>
+    </div>
+
+    <div class="app-item" data-app="Ixigo" data-logo="travelling/ixigo.png">
+        <a href="https://www.ixigo.com/" target="_blank">
+            <img src="travelling/ixigo.png" alt="Ixigo">
+        </a>
+        <div class="app-name">Ixigo</div>
+    </div>
+
+    <div class="app-item" data-app="Google Maps" data-logo="travelling/googlemaps.jpg">
+        <a href="https://www.google.com/maps" target="_blank">
+            <img src="travelling/googlemaps.jpg" alt="Google Maps">
+        </a>
+        <div class="app-name">Google Maps</div>
+    </div>
+
+    <div class="app-item" data-app="AbhiBus" data-logo="travelling/abhibus.jpg">
+        <a href="https://www.abhibus.com/" target="_blank">
+            <img src="travelling/abhibus.jpg" alt="AbhiBus">
+        </a>
+        <div class="app-name">AbhiBus</div>
+    </div>
+
+    <div class="app-item" data-app="RedBus" data-logo="travelling/redbus.jpg">
+        <a href="https://www.redbus.in/" target="_blank">
+            <img src="travelling/redbus.jpg" alt="RedBus">
+        </a>
+        <div class="app-name">RedBus</div>
+    </div>
+
+    <div class="app-item" data-app="ZingBus" data-logo="travelling/zingbus.jpg">
+        <a href="https://www.zingbus.com/" target="_blank">
+            <img src="travelling/zingbus.jpg" alt="ZingBus">
+        </a>
+        <div class="app-name">ZingBus</div>
+    </div>
+
+</div>
+
+<script>
+const apps = Array.from(document.querySelectorAll(".app-item")).map(app => {
+    return { 
+        name: app.dataset.app, 
+        logo: app.dataset.logo 
+    };
+});
+
+const searchBox = document.getElementById("searchBox");
+const suggestions = document.getElementById("suggestions");
+let selectedIndex = -1;
+
+searchBox.addEventListener("input", function() {
+    const input = searchBox.value.toLowerCase();
+    suggestions.innerHTML = "";
+    selectedIndex = -1;
+
+    if (!input) return;
+
+    const filtered = apps.filter(app =>
+        app.name.toLowerCase().includes(input)
+    );
+
+    filtered.forEach((app, index) => {
+        const li = document.createElement("li");
+        const img = document.createElement("img");
+        img.src = app.logo;
+        img.alt = app.name;
+        li.appendChild(img);
+
+        const text = document.createTextNode(app.name);
+        li.appendChild(text);
+
+        li.addEventListener("click", () => {
+            openApp(app.name);
+        });
+
+        suggestions.appendChild(li);
+    });
+
+    if (filtered.length > 0) {
+        selectedIndex = 0;
+        updateHighlight();
+    }
+});
+
+searchBox.addEventListener("keydown", function(e) {
+    const items = suggestions.querySelectorAll("li");
+
+    if (!items.length) return;
+
+    if (e.key === "ArrowDown") {
+        selectedIndex = (selectedIndex + 1) % items.length;
+        updateHighlight();
+        e.preventDefault();
+    } 
+    else if (e.key === "ArrowUp") {
+        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+        updateHighlight();
+        e.preventDefault();
+    } 
+    else if (e.key === "Enter") {
+        e.preventDefault();
+        if (selectedIndex > -1) {
+            openApp(items[selectedIndex].textContent);
+        }
+    }
+});
+
+function updateHighlight() {
+    const items = suggestions.querySelectorAll("li");
+    items.forEach((item, index) => {
+        item.classList.toggle("selected", index === selectedIndex);
+    });
+}
+
+function openApp(appName) {
+    suggestions.innerHTML = "";
+    searchBox.value = appName;
+
+    const appLink = document.querySelector(
+        `.app-item[data-app="${appName}"] a`
+    );
+
+    if (appLink) {
+        window.open(appLink.href, "_blank");
+    } else {
+        alert("App not found!");
+    }
+}
+
+document.addEventListener("click", function(e){
+    if (!e.target.closest(".search-container")) {
+        suggestions.innerHTML = "";
+    }
+});
+</script>
+
+</body>
+</html>

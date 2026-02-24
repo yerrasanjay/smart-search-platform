@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Apps</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    padding: 25px;
+    font-size: 38px;
+    letter-spacing: 3px;
+}
+
+/* SEARCH BAR */
+.search-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    padding: 12px 20px;
+    width: 280px;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Suggestions */
+.suggestions-box {
+    position: absolute;
+    width: 280px;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    top: 50px;
+    left: 0;
+    z-index: 1000;
+    overflow: hidden;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.suggestions-box div {
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.suggestions-box div:hover {
+    background: #eee;
+}
+
+.suggestions-box img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* SHOPPING CARDS */
+.shopping-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.card {
+    width: 170px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+@media(max-width:600px){
+    .card {
+        width: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>ALL SHOPPING APPS</h1>
+
+<form onsubmit="searchApp(event)">
+    <div class="search-container">
+        <input type="text" id="searchBox"
+               placeholder="Search shopping app..."
+               onkeyup="showSuggestions(event)"
+               autocomplete="off" required>
+        <div id="suggestions" class="suggestions-box"></div>
+    </div>
+    <button type="submit">Search</button>
+</form>
+
+<div class="shopping-container">
+
+    <div class="card" onclick="openApp('amazon')">
+        <img src="shopping/amazon.jpg">
+        <div class="card-text">Amazon</div>
+    </div>
+
+    <div class="card" onclick="openApp('ajio')">
+        <img src="shopping/ajio.jpg">
+        <div class="card-text">Ajio</div>
+    </div>
+
+    <div class="card" onclick="openApp('meesho')">
+        <img src="shopping/meesho.jpg">
+        <div class="card-text">Meesho</div>
+    </div>
+
+    <div class="card" onclick="openApp('myntra')">
+        <img src="shopping/myntra.jpg">
+        <div class="card-text">Myntra</div>
+    </div>
+
+    <div class="card" onclick="openApp('flipkart')">
+        <img src="shopping/flipkart.jpg">
+        <div class="card-text">Flipkart</div>
+    </div>
+
+</div>
+
+<script>
+
+let apps = {
+    "amazon": {url: "https://www.amazon.in", logo: "shopping/amazon.jpg"},
+    "ajio": {url: "https://www.ajio.com/", logo: "shopping/ajio.jpg"},
+    "meesho": {url: "https://www.meesho.com/", logo: "shopping/meesho.jpg"},
+    "myntra": {url: "https://www.myntra.com/", logo: "shopping/myntra.jpg"},
+    "flipkart": {url: "https://www.flipkart.com/", logo: "shopping/flipkart.jpg"}
+};
+
+function showSuggestions(event) {
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let suggestionBox = document.getElementById("suggestions");
+    suggestionBox.innerHTML = "";
+
+    if (input === "") return;
+
+    let matched = [];
+
+    for (let key in apps) {
+        if (key.includes(input)) {
+            matched.push(key);
+
+            let div = document.createElement("div");
+            div.innerHTML = `<img src="${apps[key].logo}"> <span>${key}</span>`;
+            div.onclick = function() {
+                window.open(apps[key].url, "_blank");
+            };
+
+            suggestionBox.appendChild(div);
+        }
+    }
+
+    // Open first suggestion on Enter
+    if (event.key === "Enter" && matched.length > 0) {
+        window.open(apps[matched[0]].url, "_blank");
+    }
+}
+
+function searchApp(event) {
+    event.preventDefault();
+    let input = document.getElementById("searchBox").value.toLowerCase();
+
+    for (let key in apps) {
+        if (key.includes(input)) {
+            window.open(apps[key].url, "_blank");
+            return;
+        }
+    }
+
+    alert("App not found!");
+}
+
+function openApp(name){
+    window.open(apps[name].url, "_blank");
+}
+
+// Close suggestions if clicking outside
+document.addEventListener("click", function(e){
+    let suggestionBox = document.getElementById("suggestions");
+    if (!e.target.closest(".search-container")) {
+        suggestionBox.innerHTML = "";
+    }
+});
+
+</script>
+
+</body>
+</html>

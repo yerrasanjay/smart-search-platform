@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Entertainment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            padding: 25px;
+            font-size: 38px;
+            letter-spacing: 3px;
+        }
+
+        /* SEARCH BAR */
+        .search-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            padding: 12px 20px;
+            width: 280px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Suggestions */
+        .suggestions-box {
+            position: absolute;
+            width: 280px;
+            background: white;
+            color: black;
+            border-radius: 15px;
+            top: 50px;
+            left: 0;
+            z-index: 1000;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .suggestions-box div {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            cursor: pointer;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .suggestions-box div:hover {
+            background: #eee;
+        }
+
+        .suggestions-box div img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        /* Banner */
+        .banner img {
+            width: 80%;
+            max-width: 600px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* OTT Cards */
+        .ott-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 40px;
+        }
+
+        .card {
+            width: 170px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00e5ff;
+        }
+
+        @media(max-width:600px){
+            .card {
+                width: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>ALL OTT PLATFORMS</h1>
+
+<form onsubmit="goToPlatform(event)">
+    <div class="search-container">
+        <input type="text" id="searchInput"
+               placeholder="Search OTT Platform..."
+               onkeyup="showSuggestions()"
+               autocomplete="off" required>
+        <div id="suggestions" class="suggestions-box"></div>
+    </div>
+    
+    <button type="submit">Search</button>
+</form>
+
+<div class="ott-container">
+
+    <div class="card" onclick="openPlatform('Aha')">
+        <img src="movies/aha.jpg">
+        <div class="card-text">Aha</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('Prime Video')">
+        <img src="movies/prime video.jpg">
+        <div class="card-text">Prime Video</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('Sun NXT')">
+        <img src="movies/sun nxt.jpg">
+        <div class="card-text">Sun NXT</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('Hotstar')">
+        <img src="movies/jio hotstar.jpg">
+        <div class="card-text">Hotstar</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('Netflix')">
+        <img src="movies/netflix.jpg">
+        <div class="card-text">Netflix</div>
+    </div>
+
+    <div class="card" onclick="openPlatform('SonyLIV')">
+        <img src="movies/sony liv.jpg">
+        <div class="card-text">SonyLIV</div>
+    </div>
+
+</div>
+
+<script>
+    let platforms = {
+        "Aha": { url: "https://www.aha.video/", img: "movies/aha.jpg" },
+        "Prime Video": { url: "https://www.primevideo.com/", img: "movies/prime video.jpg" },
+        "Sun NXT": { url: "https://www.sunnxt.com/", img: "movies/sun nxt.jpg" },
+        "Hotstar": { url: "https://www.hotstar.com/in/home", img: "movies/jio hotstar.jpg" },
+        "Netflix": { url: "https://www.netflix.com/in/", img: "movies/netflix.jpg" },
+        "SonyLIV": { url: "https://www.sonyliv.com/", img: "movies/sony liv.jpg" }
+    };
+
+    function showSuggestions() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let suggestionBox = document.getElementById("suggestions");
+        suggestionBox.innerHTML = "";
+
+        if (input === "") return;
+
+        for (let key in platforms) {
+            if (key.toLowerCase().includes(input)) {
+                let div = document.createElement("div");
+
+                let img = document.createElement("img");
+                img.src = platforms[key].img;
+                div.appendChild(img);
+
+                let text = document.createElement("span");
+                text.innerHTML = key;
+                div.appendChild(text);
+
+                div.onclick = function() {
+                    window.location.href = platforms[key].url;
+                };
+
+                suggestionBox.appendChild(div);
+            }
+        }
+    }
+
+    function goToPlatform(event) {
+        event.preventDefault();
+        let input = document.getElementById("searchInput").value.toLowerCase();
+
+        for (let key in platforms) {
+            if (key.toLowerCase() === input) {
+                window.location.href = platforms[key].url;
+                return;
+            }
+        }
+
+        alert("Platform not found!");
+    }
+
+    function openPlatform(name){
+        window.open(platforms[name].url, "_blank");
+    }
+</script>
+
+</body>
+</html>
